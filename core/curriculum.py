@@ -4,7 +4,7 @@
 data/curriculum/의 CSV를 읽어서 계산만 하고, 사람이 확인하지 않은(verified=FALSE) 연결은
 화면에서 '검토 전'으로 따로 표시한다. (출제기준 매핑 core/mapping.py와 같은 원칙)
 
-- courses.csv       학과 과목과 개설 학기 (term: "2-1" = 2학년 1학기, "4" = 4학년·학기 미정)
+- courses.csv       학과 과목과 개설 학기 (term: "2-1" = 2학년 1학기. "4" = 4학년·학기 미정도 읽을 수 있지만, 2026-12-01 이수체계도 반영 후 현재 데이터에는 없음)
 - cert_courses.csv  자격증별로 먼저 들으면 좋은 과목
 - career_certs.csv  진로별 핵심 · 함께 준비할 자격증
 """

@@ -40,14 +40,14 @@ def test_career_roles_are_known():
 
 def test_gigi_plan_ends_in_3_2():
     plan = cur.cert_plan("정보처리기사")
-    assert len(plan) == 10
+    assert len(plan) == 12
     assert plan[0]["course"] == "컴퓨터공학입문과파이썬"
     assert cur.ready_term(plan) == "3-2"
     assert {c["course"] for c in plan if c["term"] == "3-2"} == {"데이터베이스", "소프트웨어공학", "운영체제"}
 
 
 def test_network_plan_ends_in_4th_year():
-    assert cur.ready_term(cur.cert_plan("네트워크관리사 2급")) == "4"
+    assert cur.ready_term(cur.cert_plan("네트워크관리사 2급")) == "4-1"   # 이수체계도: 네트워크보안 4-1 (2026-12-01 사용자 승인)
 
 
 def test_unknown_cert_is_empty():
