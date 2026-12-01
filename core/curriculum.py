@@ -118,8 +118,22 @@ def readiness(plan: list[dict], taken: set[str], current: str | None = None) -> 
         "next_term": next_term,
         "next_courses": [c for c in upcoming if c["term"] == next_term],
         "ratio": len(done) / len(plan) if plan else 0.0,
-        "all_verified": all(c["verified"] for c in plan),
+        "all_verified": bool(plan) and all(c["verified"] for c in plan),
     }
+
+
+def is_required(course: dict) -> bool:
+    """학과 이수체계도의 필수과목(굵은 테두리) — courses.csv note에 '전공필수'."""
+    return "필수" in str(course.get("note", ""))
+
+
+def curriculum_by_term(catalog: dict[str, dict] | None = None) -> list[tuple[str, list[dict]]]:
+    """전체 이수체계: 학기 순으로 묶은 과목 목록 (학과 이수체계도 기준)."""
+    catalog = courses() if catalog is None else catalog
+    groups: dict[str, list[dict]] = {}
+    for c in catalog.values():
+        groups.setdefault(c["term"], []).append(c)
+    return [(t, groups[t]) for t in sorted(groups, key=term_key)]
 
 
 # ---------------- 진로 로드맵 ----------------
