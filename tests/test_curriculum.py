@@ -40,7 +40,7 @@ def test_career_roles_are_known():
 
 def test_gigi_plan_ends_in_3_2():
     plan = cur.cert_plan("정보처리기사")
-    assert len(plan) == 12
+    assert len(plan) == 11   # 데이터통신 제외 (2026-12-01)
     assert plan[0]["course"] == "컴퓨터공학입문과파이썬"
     assert cur.ready_term(plan) == "3-2"
     assert {c["course"] for c in plan if c["term"] == "3-2"} == {"데이터베이스", "소프트웨어공학", "운영체제"}
@@ -89,6 +89,10 @@ def test_readiness_all_done():
     assert r["ratio"] == 1.0 and r["left"] == [] and r["next_term"] is None
 
 
+def test_readiness_empty_plan_is_not_verified():
+    assert cur.readiness([], set())["all_verified"] is False
+
+
 def test_readiness_flags_unverified():
     assert cur.readiness(_plan(), set())["all_verified"] is False
 
@@ -133,3 +137,27 @@ def test_careers_from_data():
 def test_taken_shared_state():
     cur.taken().add("CS101")
     assert "CS101" in cur.taken()
+
+
+# ---------------- 전체 이수체계 · ADsP (2026-12-01) ----------------
+
+def test_is_required():
+    req = {c["course"] for c in cur.courses().values() if cur.is_required(c)}
+    assert req == {"소프트웨어공학", "컴퓨터네트워크", "융합소프트웨어종합설계1", "융합소프트웨어종합설계2"}
+
+
+def test_curriculum_by_term_is_sorted():
+    terms = [t for t, _ in cur.curriculum_by_term()]
+    assert terms == sorted(terms, key=cur.term_key)
+    assert terms[0] == "1-1" and terms[-1] == "4-2"
+    assert sum(len(items) for _, items in cur.curriculum_by_term()) == len(cur.courses())
+
+
+def test_adsp_ready_in_3_1_and_unverified():
+    plan = cur.cert_plan("ADsP")
+    assert cur.ready_term(plan) == "3-1"
+    assert cur.readiness(plan, set())["all_verified"] is False
+
+
+def test_data_career_includes_adsp():
+    assert "ADsP" in {x["cert"] for x in cur.roadmap("데이터 · DB")}
